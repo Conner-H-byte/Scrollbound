@@ -1,0 +1,1 @@
+obj_player.player_health -= 1
