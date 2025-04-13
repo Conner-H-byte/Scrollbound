@@ -1,10 +1,6 @@
-var dx = obj_player.x - x;
-var dy = obj_player.y -y;
-
-var dist = point_distance(x, y, obj_player.x, obj_player.y);
-
-if (dist > 5){
-	var move_speed = 2;
-	x += (dx / dist) * move_speed;
-	y += (dy / dist) * move_speed;
+// Only chase if the player exists
+if (instance_exists(obj_player)) {
+    var dir = point_direction(x, y, obj_player.x, obj_player.y);
+    x += lengthdir_x(move_speed, dir);
+    y += lengthdir_y(move_speed, dir);
 }
