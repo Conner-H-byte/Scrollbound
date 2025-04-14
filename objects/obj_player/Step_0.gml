@@ -106,7 +106,7 @@ if (can_lightning && keyboard_check_pressed(ord("2"))) {
         "Instances",
         obj_lightning
     );
-    l2.base_dir = base_dir - 10;
+    l2.base_dir = base_dir - 30;
 
     // Right bolt
     var l3 = instance_create_layer(
@@ -115,7 +115,7 @@ if (can_lightning && keyboard_check_pressed(ord("2"))) {
         "Instances",
         obj_lightning
     );
-    l3.base_dir = base_dir + 10;
+    l3.base_dir = base_dir + 30;
 }
 
 //Lightning Wall
