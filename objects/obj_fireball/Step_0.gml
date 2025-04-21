@@ -1,7 +1,8 @@
-speed = 10;
+x += lengthdir_x(speed, direction);
+y += lengthdir_y(speed, direction);
 
-x += lengthdir_x(speed, move_dir);
-y += lengthdir_y(speed, move_dir);
+// Destroy on hitting wall
+if (place_meeting(x, y, obj_Wall)) {
+    instance_destroy();
+}
 
-// Optional rotation
-image_angle = move_dir;

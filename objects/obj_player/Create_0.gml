@@ -10,7 +10,7 @@ prev_y = y;
 //Movement
 move_target_x = x;
 move_target_y = y;
-move_speed = 6;
+move_speed = 5;
 is_moving = false;
 
 // Create a custom camera
@@ -22,17 +22,6 @@ view_set_camera(0, global.my_camera);
 view_enabled = true;
 view_visible[0] = true;
 
-// player dashing
-dash_speed = 8;
-dash_duration = 10; // frames the dash lasts
-dash_timer = 0;
-is_dashing = false;
-
-dash_dir_x = 0;
-dash_dir_y = 0;
-
-dash_cooldown_time = 100; // cooldown in frames 
-dash_cooldown_timer = 0;
 //Enemy Knockback
 knockback_x = 0;
 knockback_y = 0;
@@ -41,20 +30,36 @@ knockback_timer = 0;
 //Abilities
 
 	//Dash
-	//can_dash = false
-	//is_dashing = false
-	//dash_dir = 0
-	//dash_speed = 15
-	//dash_timer = 0
-	//dash_duration = 15
+	dash_cooldown = 0
+	can_dash = false
+	dash_speed = 8;
+	dash_duration = 30; // frames the dash lasts
+	dash_timer = 0;
+	is_dashing = false;
+
+	dash_dir_x = 0;
+	dash_dir_y = 0;
+
+	dash_cooldown_time = 100; // cooldown in frames 
+	dash_cooldown_timer = 0;
 	
 	//Fireball
 	can_fireball = false
+	fireball_cooldown = 0;
+	fireball_max_cooldown = 0.5; // adjust as needed
+
 	
 	//Lightning
 	can_lightning = false
+	lightning_cooldown = 0
+	lightning_max_cooldown = 180
 	
 	//Lightning Wall
-	can_lightningWall = false
-	
+	can_iceBlast = false;
+	ice_cooldown = 0;
+	ice_max_cooldown = 240; // 4 seconds
+
+// |  XP  |
+xp = 0;
+
 facing = "down"

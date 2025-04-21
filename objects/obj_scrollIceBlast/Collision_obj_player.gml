@@ -1,5 +1,5 @@
 if (pickup_delay <= 0) {
-    other.can_lightningWall = true;
+    other.can_iceBlast = true;
     instance_destroy();
 }
 

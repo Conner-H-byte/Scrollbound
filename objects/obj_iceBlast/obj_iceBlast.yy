@@ -1,6 +1,6 @@
 {
   "$GMObject":"",
-  "%Name":"obj_lightningWall",
+  "%Name":"obj_iceBlast",
   "eventList":[
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":3,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
@@ -8,7 +8,7 @@
     {"$GMEvent":"v1","%Name":"","collisionObjectId":{"name":"obj_enemyPig","path":"objects/obj_enemyPig/obj_enemyPig.yy",},"eventNum":0,"eventType":4,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
-  "name":"obj_lightningWall",
+  "name":"obj_iceBlast",
   "overriddenProperties":[],
   "parent":{
     "name":"Abilities",

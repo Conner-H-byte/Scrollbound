@@ -1,5 +1,5 @@
 // Define area bounds (can also set via instance variables in the room)
-scroll_object = obj_scrollLightningWall
+scroll_object = obj_scrollIceBlast
 
 area_x1 = 100;
 area_y1 = 100;

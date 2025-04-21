@@ -11,51 +11,70 @@ if (damage_cooldown > 0) {
 x = clamp(x,87,1810)
 y = clamp(y,48,990)
 
+// Center the camera on the player
+var cam_w = camera_get_view_width(global.my_camera);
+var cam_h = camera_get_view_height(global.my_camera);
+
+var cam_x = x - cam_w / 2;
+var cam_y = y - cam_h / 2;
+
+camera_set_view_pos(global.my_camera, cam_x, cam_y);
+
 // movement input(both dashing and not in a finite state machine)
-// Handle cooldown timer
-if (dash_cooldown_timer > 0) {
-    dash_cooldown_timer--;
-}
 
 var move_x = 0;
 var move_y = 0;
 
 if (!is_dashing) {
-    if (keyboard_check(vk_left)) {
-		sprite_index = spr_walkingGuyLeft
-		facing = "left";
-        move_x = -2;
-        move_y = 0;
-    } else if (keyboard_check(vk_right)) {
-		sprite_index = spr_walkingGuyRight
-		facing = "right";
-        move_x = 2;
-        move_y = 0;
-    } else if (keyboard_check(vk_up)) {
-		sprite_index = spr_walkingGuyUp
-		facing = "up";
-        move_y = -2;
-        move_x = 0;
-    } else if (keyboard_check(vk_down)) {
-		sprite_index = spr_walkingGuyDown
-		facing = "down";
-        move_y = 2;
-        move_x = 0;
-    }
-    
-    // Store direction for dashing
+    // Allow multiple keys for diagonals
+    if (keyboard_check(vk_left))  move_x -= 1;
+    if (keyboard_check(vk_right)) move_x += 1;
+    if (keyboard_check(vk_up))    move_y -= 1;
+    if (keyboard_check(vk_down))  move_y += 1;
+
+    // Normalize to prevent faster diagonal movement
     if (move_x != 0 || move_y != 0) {
+        var len = point_distance(0, 0, move_x, move_y);
+        move_x /= len;
+        move_y /= len;
+
+        // Update dash direction
         dash_dir_x = move_x;
         dash_dir_y = move_y;
     }
-    
-    // Movement 
-    x += move_x * 2; // normal move speed
-    y += move_y * 2;
+
+    // Move
+    var move_speed = 5; // You can tweak this
+    x += move_x * move_speed;
+    y += move_y * move_speed;
+
+    // Directional sprite handling
+    if (abs(move_x) > abs(move_y)) {
+        if (move_x > 0) {
+            sprite_index = spr_walkingGuyRight;
+            facing = "right";
+        } else {
+            sprite_index = spr_walkingGuyLeft;
+            facing = "left";
+        }
+    } else if (move_y != 0) {
+        if (move_y > 0) {
+            sprite_index = spr_walkingGuyDown;
+            facing = "down";
+        } else {
+            sprite_index = spr_walkingGuyUp;
+            facing = "up";
+        }
+    }
 }
 
-// Dash control (90 corresponds to "z" key pressed)
-if (keyboard_check_pressed(90) && !is_dashing && dash_cooldown_timer <= 0) {
+// === Dash Ability ===
+// Handle cooldown timer
+if (dash_cooldown_timer > 0) {
+    dash_cooldown_timer--;
+}
+// Dash control
+if (keyboard_check_pressed(ord("1")) && !is_dashing && dash_cooldown_timer <= 0 && can_dash = true) {
     is_dashing = true;
     dash_timer = dash_duration;
 	dash_cooldown_timer = dash_cooldown_time; // start cooldown
@@ -73,70 +92,106 @@ if (is_dashing) {
     }
 }
 
-// Center the camera on the player
-var cam_w = camera_get_view_width(global.my_camera);
-var cam_h = camera_get_view_height(global.my_camera);
 
-var cam_x = x - cam_w / 2;
-var cam_y = y - cam_h / 2;
-
-camera_set_view_pos(global.my_camera, cam_x, cam_y);
-
-// Fireball
-if (can_fireball && keyboard_check_pressed(ord("1"))) {
-    var dir = point_direction(x, y, mouse_x, mouse_y);
-    var offset = 16;
-
-    // Spawn in front of player so it doesn’t hit self
-    var fx = x + lengthdir_x(offset, dir);
-    var fy = y + lengthdir_y(offset, dir);
-
-    var fb = instance_create_layer(fx, fy, "Instances", obj_fireball);
-    fb.move_dir = dir;
+// === Fireball Ability ===
+if (fireball_cooldown > 0) {
+    fireball_cooldown = max(0, fireball_cooldown - 1 / room_speed);
 }
 
-// Lightning
-if (can_lightning && keyboard_check_pressed(ord("2"))) {
-    var base_dir = point_direction(x, y, mouse_x, mouse_y);
-    var offset = 16;
+if (keyboard_check(vk_right)) {
+    aim_x = 1;
+} else if (keyboard_check(vk_left)) {
+    aim_x = -1;
+} else {
+    aim_x = 0;
+}
 
-    // Center bolt
-    var l1 = instance_create_layer(
-        x + lengthdir_x(offset, base_dir),
-        y + lengthdir_y(offset, base_dir),
-        "Instances",
-        obj_lightning
-    );
-    l1.base_dir = base_dir;
+if (keyboard_check(vk_down)) {
+    aim_y = 1;
+} else if (keyboard_check(vk_up)) {
+    aim_y = -1;
+} else {
+    aim_y = 0;
+}
 
-    // Left bolt
-    var l2 = instance_create_layer(
-        x + lengthdir_x(offset, base_dir - 20),
-        y + lengthdir_y(offset, base_dir - 20),
-        "Instances",
-        obj_lightning
-    );
-    l2.base_dir = base_dir - 30;
+// Normalize if diagonals are held
+if (aim_x != 0 || aim_y != 0) {
+    var len = point_distance(0, 0, aim_x, aim_y);
+    aim_x /= len;
+    aim_y /= len;
+}
 
-    // Right bolt
-    var l3 = instance_create_layer(
-        x + lengthdir_x(offset, base_dir + 20),
-        y + lengthdir_y(offset, base_dir + 20),
-        "Instances",
-        obj_lightning
-    );
-    l3.base_dir = base_dir + 30;
+if(can_fireball && keyboard_check_pressed(ord("2")) && fireball_cooldown <= 0){
+	var fireball = instance_create_layer(x, y, "Instances", obj_fireball);
+    fireball.direction = point_direction(0, 0, aim_x, aim_y);
+    fireball.speed = 6;
+	
+	fireball_cooldown = fireball_max_cooldown
+}
+
+// === Lightning (Keyboard Aim) ===
+if (can_lightning && keyboard_check_pressed(ord("3")) && lightning_cooldown <= 0) {
+    // Get aim direction from keys
+	lightning_cooldown= lightning_max_cooldown
+    var aim_x = 0;
+    var aim_y = 0;
+
+    if (keyboard_check(vk_right)) aim_x += 1;
+    if (keyboard_check(vk_left))  aim_x -= 1;
+    if (keyboard_check(vk_down))  aim_y += 1;
+    if (keyboard_check(vk_up))    aim_y -= 1;
+
+    // Only cast if aiming in a direction
+    if (aim_x != 0 || aim_y != 0) {
+        // Normalize
+        var len = point_distance(0, 0, aim_x, aim_y);
+        aim_x /= len;
+        aim_y /= len;
+
+        var base_dir = point_direction(0, 0, aim_x, aim_y);
+        var offset = 16;
+
+        // Center bolt
+        var l1 = instance_create_layer(
+            x + lengthdir_x(offset, base_dir),
+            y + lengthdir_y(offset, base_dir),
+            "Instances",
+            obj_lightning
+        );
+        l1.base_dir = base_dir;
+
+        // Left bolt
+        var l2 = instance_create_layer(
+            x + lengthdir_x(offset, base_dir - 20),
+            y + lengthdir_y(offset, base_dir - 20),
+            "Instances",
+            obj_lightning
+        );
+        l2.base_dir = base_dir - 30;
+
+        // Right bolt
+        var l3 = instance_create_layer(
+            x + lengthdir_x(offset, base_dir + 20),
+            y + lengthdir_y(offset, base_dir + 20),
+            "Instances",
+            obj_lightning
+        );
+        l3.base_dir = base_dir + 30;
+    }
+}
+
+if (lightning_cooldown > 0) {
+    lightning_cooldown -= 1;
 }
 
 //Lightning Wall
-if (can_lightningWall && keyboard_check_pressed(ord("3"))) {
-    instance_create_layer(x, y, "Instances", obj_lightningWall);
+if (can_iceBlast && keyboard_check_pressed(ord("4")) && ice_cooldown <= 0) {
+    instance_create_layer(x, y, "Instances", obj_iceBlast);
+    ice_cooldown = ice_max_cooldown;
 }
 
-for (var i = 0; i < 256; i++) {
-    if (keyboard_check_pressed(i)) {
-        show_debug_message("Key code pressed: " + string(i));
-    }
+if (ice_cooldown > 0) {
+    ice_cooldown -= 1;
 }
 
 // Create sword by pressing "x", and only if one isn't already spawned
