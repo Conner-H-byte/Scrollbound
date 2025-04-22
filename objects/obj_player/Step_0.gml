@@ -20,130 +20,137 @@ var cam_y = y - cam_h / 2;
 
 camera_set_view_pos(global.my_camera, cam_x, cam_y);
 
-// movement input(both dashing and not in a finite state machine)
+// Movement input (both dashing and not in a finite state machine)
 
 var move_x = 0;
 var move_y = 0;
 
-if (!is_dashing) {
-    // Allow multiple keys for diagonals
-    if (keyboard_check(vk_left))  move_x -= 1;
-    if (keyboard_check(vk_right)) move_x += 1;
-    if (keyboard_check(vk_up))    move_y -= 1;
-    if (keyboard_check(vk_down))  move_y += 1;
-
-    // Normalize to prevent faster diagonal movement
-    if (move_x != 0 || move_y != 0) {
-        var len = point_distance(0, 0, move_x, move_y);
-        move_x /= len;
-        move_y /= len;
-
-        // Update dash direction
-        dash_dir_x = move_x;
-        dash_dir_y = move_y;
-    }
-
-    // Move
-    var move_speed = 5; // You can tweak this
-    x += move_x * move_speed;
-    y += move_y * move_speed;
-
-    // Directional sprite handling
-    if (abs(move_x) > abs(move_y)) {
-        if (move_x > 0) {
-            sprite_index = spr_walkingGuyRight;
-            facing = "right";
-        } else {
-            sprite_index = spr_walkingGuyLeft;
-            facing = "left";
-        }
-    } else if (move_y != 0) {
-        if (move_y > 0) {
-            sprite_index = spr_walkingGuyDown;
-            facing = "down";
-        } else {
-            sprite_index = spr_walkingGuyUp;
-            facing = "up";
-        }
-    }
-}
-
-// === Dash Ability ===
-// Handle cooldown timer
+// === Dash Cooldown Tick (always runs)
 if (dash_cooldown_timer > 0) {
     dash_cooldown_timer--;
 }
-// Dash control
-if (keyboard_check_pressed(ord("1")) && !is_dashing && dash_cooldown_timer <= 0 && can_dash = true) {
-    is_dashing = true;
-    dash_timer = dash_duration;
-	dash_cooldown_timer = dash_cooldown_time; // start cooldown
-}
 
-// Dash behavior
-if (is_dashing) {
+if (!is_dashing) {
+    // Movement input
+    if (keyboard_check(vk_left))  move_x = -1;
+    if (keyboard_check(vk_right)) move_x = 1;
+    if (keyboard_check(vk_up))    move_y = -1;
+    if (keyboard_check(vk_down))  move_y = 1;
+
+    // Normalize direction (to handle diagonal movement)
+    if (move_x != 0 || move_y != 0) {
+        var len = point_distance(0, 0, move_x, move_y);
+        dash_dir_x = move_x / len;
+        dash_dir_y = move_y / len;
+
+        x += dash_dir_x * 5;
+        y += dash_dir_y * 5;
+
+        // Directional sprite handling
+        if (abs(dash_dir_x) > abs(dash_dir_y)) {
+            facing = (dash_dir_x > 0) ? "right" : "left";
+            sprite_index = (dash_dir_x > 0) ? spr_walkingGuyRight : spr_walkingGuyLeft;
+        } else {
+            facing = (dash_dir_y > 0) ? "down" : "up";
+            sprite_index = (dash_dir_y > 0) ? spr_walkingGuyDown : spr_walkingGuyUp;
+        }
+
+    }
+
+    // Dash input
+    if (keyboard_check_pressed(ord("1")) && dash_cooldown_timer <= 0 && can_dash) {
+        is_dashing = true;
+        dash_timer = dash_duration;
+        dash_cooldown_timer = dash_cooldown_time;
+    }
+} else {
+    // Dash movement
     x += dash_dir_x * dash_speed;
     y += dash_dir_y * dash_speed;
-    
+
     dash_timer--;
-    
     if (dash_timer <= 0) {
         is_dashing = false;
     }
 }
 
 
+
+
 // === Fireball Ability ===
+
+// Handle cooldown logic
 if (fireball_cooldown > 0) {
-    fireball_cooldown = max(0, fireball_cooldown - 1 / room_speed);
+    fireball_cooldown -= 1 / room_speed; // Decrease cooldown over time
 }
 
-if (keyboard_check(vk_right)) {
-    aim_x = 1;
-} else if (keyboard_check(vk_left)) {
-    aim_x = -1;
-} else {
-    aim_x = 0;
+// Determine direction based on player's facing state
+var aim_x = 0;
+var aim_y = 0;
+
+switch (facing) {
+    case "right":
+        aim_x = 1;
+        aim_y = 0;
+        break;
+    case "left":
+        aim_x = -1;
+        aim_y = 0;
+        break;
+    case "down":
+        aim_x = 0;
+        aim_y = 1;
+        break;
+    case "up":
+        aim_x = 0;
+        aim_y = -1;
+        break;
 }
 
-if (keyboard_check(vk_down)) {
-    aim_y = 1;
-} else if (keyboard_check(vk_up)) {
-    aim_y = -1;
-} else {
-    aim_y = 0;
+// Handle diagonal input (normalized direction)
+if (keyboard_check(vk_up) || keyboard_check(vk_down)) {
+    if (keyboard_check(vk_left)) {
+        aim_x = -1;
+    } else if (keyboard_check(vk_right)) {
+        aim_x = 1;
+    }
 }
 
-// Normalize if diagonals are held
-if (aim_x != 0 || aim_y != 0) {
+// Normalize direction if diagonals are pressed (to prevent unintended direction)
+if (aim_x != 0 && aim_y != 0) {
     var len = point_distance(0, 0, aim_x, aim_y);
     aim_x /= len;
     aim_y /= len;
 }
 
-if(can_fireball && keyboard_check_pressed(ord("2")) && fireball_cooldown <= 0){
-	var fireball = instance_create_layer(x, y, "Instances", obj_fireball);
+// Fireball logic (Only allow firing if cooldown is finished)
+if(can_fireball && keyboard_check_pressed(ord("2")) && fireball_cooldown <= 0) {
+    var fireball = instance_create_layer(x, y, "Instances", obj_fireball);
     fireball.direction = point_direction(0, 0, aim_x, aim_y);
     fireball.speed = 6;
-	
-	fireball_cooldown = fireball_max_cooldown
+
+    fireball_cooldown = fireball_max_cooldown; // Reset cooldown
 }
 
-// === Lightning (Keyboard Aim) ===
+
+
+// === Lightning (Based on Facing Direction) ===
 if (can_lightning && keyboard_check_pressed(ord("3")) && lightning_cooldown <= 0) {
-    // Get aim direction from keys
-	lightning_cooldown= lightning_max_cooldown
+    lightning_cooldown = lightning_max_cooldown;
+
     var aim_x = 0;
     var aim_y = 0;
 
-    if (keyboard_check(vk_right)) aim_x += 1;
-    if (keyboard_check(vk_left))  aim_x -= 1;
-    if (keyboard_check(vk_down))  aim_y += 1;
-    if (keyboard_check(vk_up))    aim_y -= 1;
+    // Use player's current facing direction
+    switch (facing) {
+        case "right": aim_x = 1; break;
+        case "left":  aim_x = -1; break;
+        case "down":  aim_y = 1; break;
+        case "up":    aim_y = -1; break;
+    }
 
-    // Only cast if aiming in a direction
+    // Only spawn if there's a valid direction
     if (aim_x != 0 || aim_y != 0) {
-        // Normalize
         var len = point_distance(0, 0, aim_x, aim_y);
         aim_x /= len;
         aim_y /= len;
@@ -184,7 +191,7 @@ if (lightning_cooldown > 0) {
     lightning_cooldown -= 1;
 }
 
-//Lightning Wall
+//Ice Wall
 if (can_iceBlast && keyboard_check_pressed(ord("4")) && ice_cooldown <= 0) {
     instance_create_layer(x, y, "Instances", obj_iceBlast);
     ice_cooldown = ice_max_cooldown;
@@ -199,4 +206,30 @@ if (keyboard_check_pressed(88) && !instance_exists(obj_sword)) {
     // Create the sword instance in front of the player based on their facing direction
     var sword = instance_create_layer(x, y, "Instances", obj_sword);
     sword.direction_facing = facing; // Pass the facing direction
+}
+
+// Player Picking up key
+if (instance_exists(obj_key) && place_meeting(x, y, obj_key)) {
+    // Add functionality for key pickup
+    // For example, you can set a variable like 'has_key' to true to signify the player has obtained the key
+    has_key = true;  // Assuming you have a variable to track if the player has the key
+    
+    // Destroy the key after it's picked up
+    instance_destroy(obj_key);
+}
+
+
+// Reduce cooldown if needed
+if (message_cooldown > 0) {
+    message_cooldown -= 1;
+}
+
+// Check collision with the door
+if (place_meeting(x, y, obj_roomNext)) {
+    if (obj_roomNext.is_unlocked) {
+        room_goto_next();
+    } else if (message_cooldown <= 0) {
+        show_message("You must complete all tasks before proceeding!");
+        message_cooldown = room_speed; // 1 second cooldown before showing again
+    }
 }

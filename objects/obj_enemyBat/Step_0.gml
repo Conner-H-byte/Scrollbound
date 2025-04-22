@@ -3,9 +3,10 @@ if (instance_exists(obj_player)) {
     var dir = point_direction(x, y, obj_player.x, obj_player.y);
     x += lengthdir_x(bat_move_speed, dir);
     y += lengthdir_y(bat_move_speed, dir);
+	move_towards_point(obj_player.x, obj_player.y, speed);
 }
 
-move_towards_point(obj_player.x, obj_player.y, speed);
+
 
 if (is_slowed) {
     slow_timer -= 1

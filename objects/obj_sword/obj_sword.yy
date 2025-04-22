@@ -37,8 +37,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_sword",
-    "path":"sprites/spr_sword/spr_sword.yy",
+    "name":"spr_swing",
+    "path":"sprites/spr_swing/spr_swing.yy",
   },
   "spriteMaskId":null,
   "visible":true,

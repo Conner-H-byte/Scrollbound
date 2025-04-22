@@ -29,18 +29,19 @@ knockback_timer = 0;
 
 //Abilities
 
-	//Dash
-	dash_cooldown = 0
-	can_dash = false
+	// Initializing facing and dash direction
+	facing = "down";  // Default facing direction
+	dash_dir_x = 0;   // Dash direction X (0 initially)
+	dash_dir_y = 1;   // Dash direction Y (downwards initially)
+
+	dash_cooldown = 0;
+	can_dash = false;  // Dash is initially disabled
 	dash_speed = 8;
 	dash_duration = 30; // frames the dash lasts
 	dash_timer = 0;
 	is_dashing = false;
 
-	dash_dir_x = 0;
-	dash_dir_y = 0;
-
-	dash_cooldown_time = 100; // cooldown in frames 
+	dash_cooldown_time = 100; // cooldown in frames
 	dash_cooldown_timer = 0;
 	
 	//Fireball
@@ -54,7 +55,7 @@ knockback_timer = 0;
 	lightning_cooldown = 0
 	lightning_max_cooldown = 180
 	
-	//Lightning Wall
+	//Ice Wall
 	can_iceBlast = false;
 	ice_cooldown = 0;
 	ice_max_cooldown = 240; // 4 seconds
@@ -63,3 +64,9 @@ knockback_timer = 0;
 xp = 0;
 
 facing = "down"
+
+// Key
+has_key = false
+
+//room
+message_cooldown = 0;

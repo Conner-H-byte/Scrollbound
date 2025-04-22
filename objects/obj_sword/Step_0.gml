@@ -30,19 +30,19 @@ if (!initialized) {
 
     switch (direction_facing) {
         case "left":
-            sprite_index = spr_sword;
+            sprite_index = spr_swing;
             image_angle = 180;
             break;
         case "right":
-            sprite_index = spr_sword;
+            sprite_index = spr_swing;
             image_angle = 0;
             break;
         case "up":
-            sprite_index = spr_sword;
+            sprite_index = spr_swing;
             image_angle = 90;
             break;
         case "down":
-            sprite_index = spr_sword;
+            sprite_index = spr_swing;
             image_angle = 270;
             break;
     }

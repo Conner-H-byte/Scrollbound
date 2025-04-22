@@ -13,7 +13,7 @@
     global.shake_timer = .5;
     global.shake_magnitude = 5;
 	
-    show_debug_message("Bat hit player. Health: " + string(health));
+    show_debug_message("pig hit player. Health: " + string(health));
 	
 	
 	
