@@ -4,7 +4,7 @@
 	}
 	
 	if (damage_cooldown <= 0){
-		health -= 5
+		other.hp -= 5
 		damage_cooldown = 30
 		instance_destroy()
 	}

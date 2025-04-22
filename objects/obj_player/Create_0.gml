@@ -1,6 +1,6 @@
 //Health
-health = 100
-max_health = health
+hp = 100
+max_hp = hp
 damage_cooldown = 0; // Time before next hit allowed
 
 //Calculate movement direction

@@ -14,7 +14,7 @@ if (player == noone) exit;
 
 
 // === HEALTH BAR ===
-if (health > 0 && max_health > 0) {
+if (hp> 0 && max_hp > 0) {
     var bar_w = 200;
     var bar_h = 16;
     var bar_x = 20;
@@ -24,12 +24,12 @@ if (health > 0 && max_health > 0) {
     draw_rectangle(bar_x, bar_y, bar_x + bar_w, bar_y + bar_h, false);
 
     draw_set_color(c_red);
-    draw_rectangle(bar_x, bar_y, bar_x + (bar_w * (health / max_health)), bar_y + bar_h, false);
+    draw_rectangle(bar_x, bar_y, bar_x + (bar_w * (hp / max_hp)), bar_y + bar_h, false);
 
     draw_set_color(c_white);
     draw_set_halign(fa_left);
     draw_set_valign(fa_top);
-    draw_text(bar_x, bar_y - 18, "Health: " + string(health));
+    draw_text(bar_x, bar_y - 18, "Health: " + string(hp));
 }
 
 // === ABILITY ICONS ===
