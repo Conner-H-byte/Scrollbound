@@ -49,7 +49,7 @@ for (var slot_index = 0; slot_index < total_slots; slot_index++) {
         case 1: can_use = obj_player.can_fireball;     is_on_cd = obj_player.fireball_cooldown > 0;           sprite = spr_ability_fireball;     cd = player.fireball_cooldown;     max_cd = player.fireball_max_cooldown; break;
         case 2: can_use = obj_player.can_lightning;    is_on_cd = obj_player.lightning_cooldown > 0;          sprite = spr_ability_lightning;    cd = player.lightning_cooldown;    max_cd = player.lightning_max_cooldown; break;
         case 3: can_use = obj_player.can_iceBlast;     is_on_cd = obj_player.ice_cooldown > 0;                sprite = spr_ability_ice;          cd = player.ice_cooldown;          max_cd = player.ice_max_cooldown; break;
-        case 4: /* Add 5th ability here if needed */ break;
+        case 4: can_use = obj_player.can_fibonacci;    is_on_cd = obj_player.fibonacci_cooldown > 0 ;         sprite = spr_ability_fibonacci;    cd = player.fibonacci_cooldown;     max_cd = player.fibonacci_max_cooldown; 
     }
 
     if (can_use) {

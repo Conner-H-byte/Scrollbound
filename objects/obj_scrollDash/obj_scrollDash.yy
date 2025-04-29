@@ -11,7 +11,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"Scrolls",
-    "path":"folders/Objects/Scrolls.yy",
+    "path":"folders/Objects/Room Objects/Scrolls.yy",
   },
   "parentObjectId":null,
   "persistent":false,

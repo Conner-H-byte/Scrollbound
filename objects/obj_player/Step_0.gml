@@ -206,6 +206,41 @@ if (ice_cooldown > 0) {
     ice_cooldown -= 1;
 }
 
+// ====== Fibonacci Attack ======
+if (can_fibonacci && keyboard_check_pressed(ord("5")) && fibonacci_cooldown <= 0) {
+    spawning_fibonacci = true; // <-- new flag to say "start spawning!"
+    fibonacci_spawn_timer = 0;
+    fibonacci_spawn_count = 0;
+    fibonacci_cooldown = room_speed * 5; // 5 second cooldown
+}
+
+// === Handle spawning over time ===
+if (spawning_fibonacci) {
+    fibonacci_spawn_timer += 1;
+
+    if (fibonacci_spawn_timer >= 10) { // Every 3 frames, spawn one ball
+
+        // Spawn a ball at the player's position
+        var ball = instance_create_layer(x, y, "Instances", obj_fibonacci);
+
+        // Set ball properties
+        ball.index_in_ring = fibonacci_spawn_count; // How far it is from the center
+        ball.starting_angle = fibonacci_spawn_count * 137.5; // Golden angle spread
+
+        fibonacci_spawn_count += 1;
+        fibonacci_spawn_timer = 0; // Reset timer
+    }
+
+    // Check if finished spawning
+    if (fibonacci_spawn_count >= fibonacci_max_balls) {
+        spawning_fibonacci = false;
+    }
+}
+
+if (fibonacci_cooldown > 0) {
+    fibonacci_cooldown -= 1;
+}
+
 // Create sword by pressing "x", and only if one isn't already spawned
 if (keyboard_check_pressed(88) && !instance_exists(obj_sword)) {
     // Create the sword instance in front of the player based on their facing direction

@@ -10,7 +10,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"Vases",
-    "path":"folders/Objects/Vases.yy",
+    "path":"folders/Objects/Room Objects/Vases.yy",
   },
   "parentObjectId":null,
   "persistent":false,

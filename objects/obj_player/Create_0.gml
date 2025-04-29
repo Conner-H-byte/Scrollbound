@@ -59,6 +59,16 @@ knockback_timer = 0;
 	can_iceBlast = false;
 	ice_cooldown = 0;
 	ice_max_cooldown = 240; // 4 seconds
+	
+	//Fibonacci
+	can_fibonacci = false;
+	fibonacci_cooldown = 0;
+	fibonacci_max_cooldown = 300
+	
+	spawning_fibonacci = false
+	fibonacci_spawn_timer = 0
+	fibonacci_spawn_count = 0
+	fibonacci_max_balls = 20
 
 // |  XP  |
 xp = 0;

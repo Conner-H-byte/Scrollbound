@@ -6,8 +6,8 @@
   "name":"obj_Wall",
   "overriddenProperties":[],
   "parent":{
-    "name":"Objects",
-    "path":"folders/Objects.yy",
+    "name":"UI Objects",
+    "path":"folders/Objects/UI Objects.yy",
   },
   "parentObjectId":null,
   "persistent":false,
