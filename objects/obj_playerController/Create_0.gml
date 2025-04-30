@@ -1,3 +1,8 @@
+//HP
+global.hp = 100
+global.max_hp = global.hp
+
+
 // === Ability Unlocks ===
 global.can_dash = false;
 global.can_fireball = false;

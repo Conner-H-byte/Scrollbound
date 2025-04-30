@@ -1,9 +1,9 @@
 //Health
-if (hp <= 0) {
+if (global.hp <= 0) {
     show_debug_message("Player died");
     instance_destroy();
 }
-if (hp <= 0) {
+if (global.hp <= 0) {
     global.xp_earned = global.xp;
 
     room_goto(rm_youLose); // Switch to your game over room
