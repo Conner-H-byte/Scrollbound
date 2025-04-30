@@ -8,7 +8,7 @@ prev_y = y;
 //Movement
 move_target_x = x;
 move_target_y = y;
-move_speed = 5;
+move_speed = 3;
 is_moving = false;
 
 // Create a custom camera

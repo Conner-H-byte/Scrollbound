@@ -50,8 +50,8 @@ if (!global.is_dashing) {
         dash_dir_x = move_x / len;
         dash_dir_y = move_y / len;
 
-        x += dash_dir_x * 5;
-        y += dash_dir_y * 5;
+        x += dash_dir_x * move_speed;
+        y += dash_dir_y * move_speed;
 
         // Directional sprite handling
         if (abs(dash_dir_x) > abs(dash_dir_y)) {

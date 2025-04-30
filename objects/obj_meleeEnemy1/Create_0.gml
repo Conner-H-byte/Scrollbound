@@ -1,7 +1,7 @@
-enemy1_move_speed = 2
-normal_speed = 2
+enemy1_move_speed = 1
+normal_speed = 1
 is_slowed = false;
-slowed_speed = 0.2
+slowed_speed = 0.1
 slow_timer = 200;
 
 damage_cooldown = 30

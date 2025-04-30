@@ -2,7 +2,7 @@
   "$GMSprite":"",
   "%Name":"spr_floorDoorWalls",
   "bboxMode":0,
-  "bbox_bottom":221,
+  "bbox_bottom":223,
   "bbox_left":0,
   "bbox_right":255,
   "bbox_top":0,
@@ -12,14 +12,14 @@
   "edgeFiltering":false,
   "For3D":false,
   "frames":[
-    {"$GMSpriteFrame":"","%Name":"1725600e-dc5e-4139-b293-247520230f92","name":"1725600e-dc5e-4139-b293-247520230f92","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"","%Name":"518690ca-ca02-4252-908b-34631ad1a48f","name":"518690ca-ca02-4252-908b-34631ad1a48f","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
   ],
   "gridX":0,
   "gridY":0,
   "height":256,
   "HTile":false,
   "layers":[
-    {"$GMImageLayer":"","%Name":"40b4be71-ecba-49a8-b140-753ee3f03e14","blendMode":0,"displayName":"default","isLocked":false,"name":"40b4be71-ecba-49a8-b140-753ee3f03e14","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
+    {"$GMImageLayer":"","%Name":"6b86a893-26dd-4d01-8d64-7987337f9dc3","blendMode":0,"displayName":"default","isLocked":false,"name":"6b86a893-26dd-4d01-8d64-7987337f9dc3","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
   ],
   "name":"spr_floorDoorWalls",
   "nineSlice":null,
@@ -69,8 +69,8 @@
     "tracks":[
       {"$GMSpriteFramesTrack":"","builtinName":0,"events":[],"inheritsTrackColour":true,"interpolation":1,"isCreationTrack":false,"keyframes":{"$KeyframeStore<SpriteFrameKeyframe>":"","Keyframes":[
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"1725600e-dc5e-4139-b293-247520230f92","path":"sprites/spr_floorDoorWalls/spr_floorDoorWalls.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"a0624340-249d-4b17-b8e9-e3be927229b2","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"518690ca-ca02-4252-908b-34631ad1a48f","path":"sprites/spr_floorDoorWalls/spr_floorDoorWalls.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"3c4c7fd0-6b0e-4288-880e-8fb3da767160","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
           ],"resourceType":"KeyframeStore<SpriteFrameKeyframe>","resourceVersion":"2.0",},"modifiers":[],"name":"frames","resourceType":"GMSpriteFramesTrack","resourceVersion":"2.0","spriteId":null,"trackColour":0,"tracks":[],"traits":0,},
     ],
     "visibleRange":null,
