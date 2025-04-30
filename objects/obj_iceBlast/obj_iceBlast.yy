@@ -33,8 +33,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_LightningWall",
-    "path":"sprites/spr_LightningWall/spr_LightningWall.yy",
+    "name":"spr_iceWall",
+    "path":"sprites/spr_iceWall/spr_iceWall.yy",
   },
   "spriteMaskId":null,
   "visible":true,

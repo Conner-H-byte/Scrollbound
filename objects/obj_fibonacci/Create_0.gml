@@ -3,8 +3,8 @@ if (!variable_instance_exists(self, "starting_angle")) starting_angle = 0;
 
 spiral_radius = sqrt(index_in_ring) * 6; // starting radius depends on spawn order
 spiral_angle = starting_angle;            // starting angle
-spiral_radius_speed = 1.25;                 // how fast the spiral expands
-spiral_spin_speed = 6;                     // how fast it rotates
+spiral_radius_speed = 1.8;                 // how fast the spiral expands
+spiral_spin_speed = 5;                     // how fast it rotates
 
 target_player = obj_player; // make sure it's linked to the player
 

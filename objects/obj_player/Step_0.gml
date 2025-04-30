@@ -4,7 +4,7 @@ if (hp <= 0) {
     instance_destroy();
 }
 if (hp <= 0) {
-    global.xp_earned = xp;
+    global.xp_earned = global.xp;
 
     room_goto(rm_youLose); // Switch to your game over room
 }
@@ -13,8 +13,6 @@ if (damage_cooldown > 0) {
     damage_cooldown--;
 }
 
-x = clamp(x,87,1810)
-y = clamp(y,48,990)
 
 // Center the camera on the player
 var cam_w = camera_get_view_width(global.my_camera);
@@ -30,12 +28,15 @@ camera_set_view_pos(global.my_camera, cam_x, cam_y);
 var move_x = 0;
 var move_y = 0;
 
-// === Dash Cooldown Tick (always runs)
+prev_x = x
+prev_y = y
+
+// === Dash Ability ===
 if (dash_cooldown_timer > 0) {
     dash_cooldown_timer--;
 }
 
-if (!is_dashing) {
+if (!global.is_dashing) {
     // Movement input
     if (keyboard_check(vk_left))  move_x = -1;
     if (keyboard_check(vk_right)) move_x = 1;
@@ -43,7 +44,8 @@ if (!is_dashing) {
     if (keyboard_check(vk_down))  move_y = 1;
 
     // Normalize direction (to handle diagonal movement)
-    if (move_x != 0 || move_y != 0) {
+   if ((move_x != 0 || move_y != 0)) {
+
         var len = point_distance(0, 0, move_x, move_y);
         dash_dir_x = move_x / len;
         dash_dir_y = move_y / len;
@@ -60,11 +62,12 @@ if (!is_dashing) {
             sprite_index = (dash_dir_y > 0) ? spr_walkingGuyDown : spr_walkingGuyUp;
         }
 
-    }
+	
+}
 
     // Dash input
-    if (keyboard_check_pressed(ord("1")) && dash_cooldown_timer <= 0 && can_dash) {
-        is_dashing = true;
+    if ((keyboard_check_pressed(ord("1")) && (dash_cooldown_timer <= 0) && (global.can_dash))) {
+        global.is_dashing = true;
         dash_timer = dash_duration;
         dash_cooldown_timer = dash_cooldown_time;
     }
@@ -75,10 +78,9 @@ if (!is_dashing) {
 
     dash_timer--;
     if (dash_timer <= 0) {
-        is_dashing = false;
+        global.is_dashing = false;
     }
 }
-
 
 
 
@@ -129,7 +131,7 @@ if (aim_x != 0 && aim_y != 0) {
 }
 
 // Fireball logic (Only allow firing if cooldown is finished)
-if(can_fireball && keyboard_check_pressed(ord("2")) && fireball_cooldown <= 0) {
+if(global.can_fireball && keyboard_check_pressed(ord("2")) && fireball_cooldown <= 0) {
     var fireball = instance_create_layer(x, y, "Instances", obj_fireball);
     fireball.direction = point_direction(0, 0, aim_x, aim_y);
     fireball.speed = 6;
@@ -140,7 +142,7 @@ if(can_fireball && keyboard_check_pressed(ord("2")) && fireball_cooldown <= 0) {
 
 
 // === Lightning (Based on Facing Direction) ===
-if (can_lightning && keyboard_check_pressed(ord("3")) && lightning_cooldown <= 0) {
+if (global.can_lightning && keyboard_check_pressed(ord("3")) && lightning_cooldown <= 0) {
     lightning_cooldown = lightning_max_cooldown;
 
     var aim_x = 0;
@@ -197,7 +199,7 @@ if (lightning_cooldown > 0) {
 }
 
 //Ice Wall
-if (can_iceBlast && keyboard_check_pressed(ord("4")) && ice_cooldown <= 0) {
+if (global.can_iceBlast && keyboard_check_pressed(ord("4")) && ice_cooldown <= 0) {
     instance_create_layer(x, y, "Instances", obj_iceBlast);
     ice_cooldown = ice_max_cooldown;
 }
@@ -207,7 +209,7 @@ if (ice_cooldown > 0) {
 }
 
 // ====== Fibonacci Attack ======
-if (can_fibonacci && keyboard_check_pressed(ord("5")) && fibonacci_cooldown <= 0) {
+if (global.can_fibonacci && keyboard_check_pressed(ord("5")) && fibonacci_cooldown <= 0) {
     spawning_fibonacci = true; // <-- new flag to say "start spawning!"
     fibonacci_spawn_timer = 0;
     fibonacci_spawn_count = 0;
@@ -252,7 +254,7 @@ if (keyboard_check_pressed(88) && !instance_exists(obj_sword)) {
 if (instance_exists(obj_key) && place_meeting(x, y, obj_key)) {
     // Add functionality for key pickup
     // For example, you can set a variable like 'has_key' to true to signify the player has obtained the key
-    has_key = true;  // Assuming you have a variable to track if the player has the key
+    global.has_key = true;  // Assuming you have a variable to track if the player has the key
     
     // Destroy the key after it's picked up
     instance_destroy(obj_key);

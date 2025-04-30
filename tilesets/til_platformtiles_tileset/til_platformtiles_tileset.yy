@@ -18,8 +18,8 @@
   "resourceType":"GMTileSet",
   "resourceVersion":"2.0",
   "spriteId":{
-    "name":"til_platformtiles",
-    "path":"sprites/til_platformtiles/til_platformtiles.yy",
+    "name":"spr_platformtiles",
+    "path":"sprites/spr_platformtiles/spr_platformtiles.yy",
   },
   "spriteNoExport":false,
   "textureGroupId":{

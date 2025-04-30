@@ -10,7 +10,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"tutorial_enemies",
-    "path":"folders/Objects/tutorial_enemies.yy",
+    "path":"folders/Objects/tutorial/tutorial_enemies.yy",
   },
   "parentObjectId":null,
   "persistent":false,

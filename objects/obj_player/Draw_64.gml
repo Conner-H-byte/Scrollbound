@@ -45,11 +45,11 @@ for (var slot_index = 0; slot_index < total_slots; slot_index++) {
     var max_cd = 1;
 
     switch (slot_index) {
-        case 0: can_use = obj_player.can_dash;         is_on_cd = obj_player.dash_cooldown_timer > 0;         sprite = spr_ability_dash;         cd = player.dash_cooldown_timer;         max_cd = player.dash_cooldown_time; break;
-        case 1: can_use = obj_player.can_fireball;     is_on_cd = obj_player.fireball_cooldown > 0;           sprite = spr_ability_fireball;     cd = player.fireball_cooldown;     max_cd = player.fireball_max_cooldown; break;
-        case 2: can_use = obj_player.can_lightning;    is_on_cd = obj_player.lightning_cooldown > 0;          sprite = spr_ability_lightning;    cd = player.lightning_cooldown;    max_cd = player.lightning_max_cooldown; break;
-        case 3: can_use = obj_player.can_iceBlast;     is_on_cd = obj_player.ice_cooldown > 0;                sprite = spr_ability_ice;          cd = player.ice_cooldown;          max_cd = player.ice_max_cooldown; break;
-        case 4: can_use = obj_player.can_fibonacci;    is_on_cd = obj_player.fibonacci_cooldown > 0 ;         sprite = spr_ability_fibonacci;    cd = player.fibonacci_cooldown;     max_cd = player.fibonacci_max_cooldown; 
+        case 0: can_use = global.can_dash;         is_on_cd = obj_player.dash_cooldown_timer > 0;         sprite = spr_ability_dash;         cd = player.dash_cooldown_timer;         max_cd = player.dash_cooldown_time; break;
+        case 1: can_use = global.can_fireball;     is_on_cd = obj_player.fireball_cooldown > 0;           sprite = spr_ability_fireball;     cd = player.fireball_cooldown;     max_cd = player.fireball_max_cooldown; break;
+        case 2: can_use = global.can_lightning;    is_on_cd = obj_player.lightning_cooldown > 0;          sprite = spr_ability_lightning;    cd = player.lightning_cooldown;    max_cd = player.lightning_max_cooldown; break;
+        case 3: can_use = global.can_iceBlast;     is_on_cd = obj_player.ice_cooldown > 0;                sprite = spr_ability_ice;          cd = player.ice_cooldown;          max_cd = player.ice_max_cooldown; break;
+        case 4: can_use = global.can_fibonacci;    is_on_cd = obj_player.fibonacci_cooldown > 0 ;         sprite = spr_ability_fibonacci;    cd = player.fibonacci_cooldown;     max_cd = player.fibonacci_max_cooldown; 
     }
 
     if (can_use) {
@@ -99,5 +99,5 @@ for (var slot_index = 0; slot_index < total_slots; slot_index++) {
 draw_set_halign(fa_left);
 draw_set_valign(fa_top);
 draw_set_color(c_white);
-draw_text(20, 50, "XP: " + string(player.xp));
+draw_text(20, 50, "XP: " + string(global.xp));
 

@@ -1,5 +1,5 @@
-obj_player.can_dash = true
-obj_player.can_fireball = true
-obj_player.can_iceBlast = true
-obj_player.can_lightning = true
-obj_player.can_fibonacci = true
+global.can_dash = true
+global.can_fireball = true
+global.can_iceBlast = true
+global.can_lightning = true
+global.can_fibonacci = true

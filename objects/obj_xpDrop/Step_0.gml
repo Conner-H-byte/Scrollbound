@@ -9,7 +9,7 @@ if (instance_exists(obj_player)) {
 
         // Collect when very close
         if (dist < 12) {
-            obj_player.xp += xp_amount;
+            global.xp += xp_amount;
             instance_destroy();
         }
     }
