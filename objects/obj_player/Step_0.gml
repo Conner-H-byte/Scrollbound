@@ -275,3 +275,4 @@ if (place_meeting(x, y, obj_roomNext)) {
         message_cooldown = room_speed; // 1 second cooldown before showing again
     }
 }
+
