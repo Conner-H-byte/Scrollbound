@@ -32,8 +32,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_enemyMeleeWalkRight",
-    "path":"sprites/spr_enemyMeleeWalkRight/spr_enemyMeleeWalkRight.yy",
+    "name":"spr_melee_down",
+    "path":"sprites/spr_melee_down/spr_melee_down.yy",
   },
   "spriteMaskId":null,
   "visible":true,

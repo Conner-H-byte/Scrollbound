@@ -25,8 +25,8 @@
   "nineSlice":null,
   "origin":4,
   "parent":{
-    "name":"Range Enemy 1",
-    "path":"folders/Sprites/Enemies/Range Enemy 1.yy",
+    "name":"mage1",
+    "path":"folders/Sprites/Enemies/Range Enemy 1/mage1.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",
