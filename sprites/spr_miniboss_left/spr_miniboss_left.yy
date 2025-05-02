@@ -25,8 +25,8 @@
   "nineSlice":null,
   "origin":4,
   "parent":{
-    "name":"MiniBoss1",
-    "path":"folders/Sprites/Enemies/MiniBoss1.yy",
+    "name":"miniboss1",
+    "path":"folders/Sprites/Enemies/MiniBoss1/miniboss1.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

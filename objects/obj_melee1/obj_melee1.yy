@@ -4,7 +4,12 @@
   "eventList":[],
   "managed":true,
   "name":"obj_melee1",
-  "overriddenProperties":[],
+  "overriddenProperties":[
+    {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"obj_parent_melee","path":"objects/obj_parent_melee/obj_parent_melee.yy",},"propertyId":{"name":"sprite_right","path":"objects/obj_parent_melee/obj_parent_melee.yy",},"resource":{"name":"spr_melee_right","path":"sprites/spr_melee_right/spr_melee_right.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"spr_melee_right",},
+    {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"obj_parent_melee","path":"objects/obj_parent_melee/obj_parent_melee.yy",},"propertyId":{"name":"sprite_left","path":"objects/obj_parent_melee/obj_parent_melee.yy",},"resource":{"name":"spr_melee_left","path":"sprites/spr_melee_left/spr_melee_left.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"spr_melee_left",},
+    {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"obj_parent_melee","path":"objects/obj_parent_melee/obj_parent_melee.yy",},"propertyId":{"name":"sprite_up","path":"objects/obj_parent_melee/obj_parent_melee.yy",},"resource":{"name":"spr_melee_up","path":"sprites/spr_melee_up/spr_melee_up.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"spr_melee_up",},
+    {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"obj_parent_melee","path":"objects/obj_parent_melee/obj_parent_melee.yy",},"propertyId":{"name":"sprite_down","path":"objects/obj_parent_melee/obj_parent_melee.yy",},"resource":{"name":"spr_melee_down","path":"sprites/spr_melee_down/spr_melee_down.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"spr_melee_down",},
+  ],
   "parent":{
     "name":"Enemies",
     "path":"folders/Objects/Enemies.yy",
@@ -31,8 +36,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_melee2_down",
-    "path":"sprites/spr_melee2_down/spr_melee2_down.yy",
+    "name":"spr_melee_down",
+    "path":"sprites/spr_melee_down/spr_melee_down.yy",
   },
   "spriteMaskId":null,
   "visible":true,

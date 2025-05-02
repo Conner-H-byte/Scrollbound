@@ -46,6 +46,7 @@
     {"$GMObjectProperty":"v1","%Name":"attack_range","filters":[],"listItems":[],"multiselect":false,"name":"attack_range","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"40","varType":0,},
     {"$GMObjectProperty":"v1","%Name":"attack_cooldown","filters":[],"listItems":[],"multiselect":false,"name":"attack_cooldown","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"60","varType":0,},
     {"$GMObjectProperty":"v1","%Name":"firerate","filters":[],"listItems":[],"multiselect":false,"name":"firerate","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"60","varType":0,},
+    {"$GMObjectProperty":"v1","%Name":"spell_obj","filters":[],"listItems":[],"multiselect":false,"name":"spell_obj","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resource":{"name":"obj_mage1_spell","path":"objects/obj_mage1_spell/obj_mage1_spell.yy",},"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"obj_mage1_spell","varType":5,},
   ],
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
