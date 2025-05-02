@@ -10,7 +10,7 @@ if(instance_exists(obj_player) && distance_to_object(obj_player) < distance_to_p
 		spell.speed = 6;
 	    timer = 0; 
 	}*/
-	var spell = instance_create_layer(x, y, "Instances", obj_miniboss1_projectile);
+	var spell = instance_create_layer(x, y, "Instances", projectile);
     spell.direction = point_direction(x, y, obj_player.x, obj_player.y);
     spell.speed = 6;
 }

@@ -35,8 +35,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_mage1_spell",
-    "path":"sprites/spr_mage1_spell/spr_mage1_spell.yy",
+    "name":"spr_mage3_spell",
+    "path":"sprites/spr_mage3_spell/spr_mage3_spell.yy",
   },
   "spriteMaskId":null,
   "visible":true,

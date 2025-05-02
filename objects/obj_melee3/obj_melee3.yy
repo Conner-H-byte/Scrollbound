@@ -36,8 +36,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_melee2_down",
-    "path":"sprites/spr_melee2_down/spr_melee2_down.yy",
+    "name":"spr_melee3_down",
+    "path":"sprites/spr_melee3_down/spr_melee3_down.yy",
   },
   "spriteMaskId":null,
   "visible":true,
