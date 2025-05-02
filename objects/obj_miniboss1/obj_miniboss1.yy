@@ -44,7 +44,10 @@
   "resourceType":"GMObject",
   "resourceVersion":"2.0",
   "solid":false,
-  "spriteId":null,
+  "spriteId":{
+    "name":"spr_miniboss_down",
+    "path":"sprites/spr_miniboss_down/spr_miniboss_down.yy",
+  },
   "spriteMaskId":null,
   "visible":true,
 }
