@@ -1,3 +1,5 @@
+hasDamaged=false
+
 if (!variable_instance_exists(self, "index_in_ring")) index_in_ring = 0;
 if (!variable_instance_exists(self, "starting_angle")) starting_angle = 0;
 
