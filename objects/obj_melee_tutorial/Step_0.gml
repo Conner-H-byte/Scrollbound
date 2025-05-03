@@ -4,7 +4,7 @@ if (instance_exists(obj_sword) && collision_rectangle(x - 10, y - 10, x + 10, y 
     hit_count -= 1;
 
     // Temporarily change the enemy's sprite to show damage
-    sprite_index = spr_melee2_damaged;  // Replace with your damage sprite
+    //sprite_index = spr_melee2_damaged;  // Replace with your damage sprite
 
     // Start the hit timer
     hit_timer = room_speed;  // Set the timer to 1 second (adjust depending on your room speed)
@@ -19,7 +19,7 @@ if (instance_exists(obj_sword) && collision_rectangle(x - 10, y - 10, x + 10, y 
 if (hit_timer > 0) {
     hit_timer -= 1;
     if (hit_timer == 0) {
-        sprite_index = spr_melee2;  // Reset the sprite back to the original
+        //sprite_index = spr_melee2;  // Reset the sprite back to the original
     }
 }
 

@@ -2,7 +2,7 @@
 if (instance_exists(obj_sword) && collision_rectangle(x - 20, y - 20, x + 20, y + 20, obj_sword, false, true)) {
     hit_count -= 1;
 
-    sprite_index = spr_miniBoss1_damage;
+    //sprite_index = spr_miniBoss1_damage;
     hit_timer = room_speed;
 
     // Destroy the colliding sword instance
@@ -18,7 +18,7 @@ if (instance_exists(obj_sword) && collision_rectangle(x - 20, y - 20, x + 20, y 
 if (hit_timer > 0) {
     hit_timer -= 1;
     if (hit_timer == 0) {
-        sprite_index = spr_miniBoss1;
+     //   sprite_index = spr_miniBoss1;
     }
 }
 

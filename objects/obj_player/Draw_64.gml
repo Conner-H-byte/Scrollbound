@@ -14,23 +14,26 @@ if (player == noone) exit;
 
 
 // === HEALTH BAR ===
-if (global.hp> 0 && global.max_hp > 0) {
-    var bar_w = 200;
-    var bar_h = 16;
-    var bar_x = 20;
-    var bar_y = 20;
+/*if (obj_player.hp > 0) {
+    var bar_w = 200;  // Bar width
+    var bar_h = 16;   // Bar height
+    var bar_x = 20;   // X position of the bar
+    var bar_y = 20;   // Y position of the bar
 
+    // Draw the background of the health bar
     draw_set_color(c_gray);
     draw_rectangle(bar_x, bar_y, bar_x + bar_w, bar_y + bar_h, false);
 
+    // Draw the filled part of the health bar (based on current health)
     draw_set_color(c_red);
-    draw_rectangle(bar_x, bar_y, bar_x + (bar_w * (global.hp / global.max_hp)), bar_y + bar_h, false);
+    draw_rectangle(bar_x, bar_y, bar_x + (bar_w * (obj_player.hp / hp)), bar_y + bar_h, false);
 
+    // Draw the health text above the bar
     draw_set_color(c_white);
     draw_set_halign(fa_left);
     draw_set_valign(fa_top);
-    draw_text(bar_x, bar_y - 18, "Health: " + string(global.hp));
-}
+    draw_text(bar_x, bar_y - 18, "Health: " + string(obj_player.hp));
+}*/
 
 // === ABILITY ICONS ===
 for (var slot_index = 0; slot_index < total_slots; slot_index++) {

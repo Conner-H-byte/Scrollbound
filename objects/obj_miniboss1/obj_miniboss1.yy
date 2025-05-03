@@ -3,6 +3,7 @@
   "%Name":"obj_miniboss1",
   "eventList":[
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":2,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
+    {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
   "name":"obj_miniboss1",
@@ -40,6 +41,7 @@
   "physicsStartAwake":true,
   "properties":[
     {"$GMObjectProperty":"v1","%Name":"projectile","filters":[],"listItems":[],"multiselect":false,"name":"projectile","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resource":{"name":"obj_miniboss1_projectile","path":"objects/obj_miniboss1_projectile/obj_miniboss1_projectile.yy",},"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"obj_miniboss1_projectile","varType":5,},
+    {"$GMObjectProperty":"v1","%Name":"path","filters":[],"listItems":[],"multiselect":false,"name":"path","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resource":{"name":"path_miniboss1","path":"paths/path_miniboss1/path_miniboss1.yy",},"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"path_miniboss1","varType":5,},
   ],
   "resourceType":"GMObject",
   "resourceVersion":"2.0",

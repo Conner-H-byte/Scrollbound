@@ -3,4 +3,4 @@ image_index = 0
 broken = false
 scroll_spawned = false
 contains_scroll = true
-scroll_type = obj_scrollFireball
+scroll_type = obj_scrollFireball_tutorial
