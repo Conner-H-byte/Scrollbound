@@ -1,0 +1,25 @@
+{
+  "$GMSound":"",
+  "%Name":"snd_vase",
+  "audioGroupId":{
+    "name":"audiogroup_default",
+    "path":"audiogroups/audiogroup_default",
+  },
+  "bitDepth":1,
+  "bitRate":128,
+  "compression":0,
+  "conversionMode":0,
+  "duration":1.308844,
+  "name":"snd_vase",
+  "parent":{
+    "name":"objects",
+    "path":"folders/Sounds/objects.yy",
+  },
+  "preload":false,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":44100,
+  "soundFile":"snd_vase.wav",
+  "type":0,
+  "volume":0.51,
+}

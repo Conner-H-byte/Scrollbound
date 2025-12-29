@@ -8,8 +8,8 @@
   "name":"obj_mainmenu",
   "overriddenProperties":[],
   "parent":{
-    "name":"Room Objects",
-    "path":"folders/Objects/Room Objects.yy",
+    "name":"UI Objects",
+    "path":"folders/Objects/UI Objects.yy",
   },
   "parentObjectId":null,
   "persistent":false,

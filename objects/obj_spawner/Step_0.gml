@@ -41,7 +41,7 @@ if (wave == 1 && !instance_exists(obj_melee3)) {
 }*/
 
 // Define a radius for spawning (adjust the value for the size of the area)
-var spawn_radius = 400; // Radius within which enemies will spawn
+var spawn_radius = 200; // Radius within which enemies will spawn
 
 if (wave == 1) {
     // Spawn Melee Enemies (5 obj_melee3)

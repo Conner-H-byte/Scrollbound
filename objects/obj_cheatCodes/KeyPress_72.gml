@@ -1,1 +1,1 @@
-global.hp += 1000
+obj_player.hp += 1000

@@ -61,3 +61,4 @@ view_visible[0] = true;
 
 //room
 message_cooldown = 0;
+

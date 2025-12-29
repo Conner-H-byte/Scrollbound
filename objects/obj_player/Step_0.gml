@@ -1,9 +1,9 @@
 //Health
-if (global.hp <= 0) {
+if (hp <= 0) {
     show_debug_message("Player died");
     instance_destroy();
 }
-if (global.hp <= 0) {
+if (hp <= 0) {
     global.xp_earned = global.xp;
 
     room_goto(rm_youLose); // Switch to your game over room
@@ -70,6 +70,7 @@ if (!global.is_dashing) {
         global.is_dashing = true;
         dash_timer = dash_duration;
         dash_cooldown_timer = dash_cooldown_time;
+		audio_play_sound(snd_dash, 1, false);
     }
 } else {
     // Dash movement
@@ -133,6 +134,7 @@ if (aim_x != 0 && aim_y != 0) {
 // Fireball logic (Only allow firing if cooldown is finished)
 if(global.can_fireball && keyboard_check_pressed(ord("2")) && fireball_cooldown <= 0) {
     var fireball = instance_create_layer(x, y, "Instances", obj_fireball);
+	audio_play_sound(snd_fireBall, 1, false);
     fireball.direction = point_direction(0, 0, aim_x, aim_y);
     fireball.speed = 6;
 
@@ -144,7 +146,7 @@ if(global.can_fireball && keyboard_check_pressed(ord("2")) && fireball_cooldown 
 // === Lightning (Based on Facing Direction) ===
 if (global.can_lightning && keyboard_check_pressed(ord("3")) && lightning_cooldown <= 0) {
     lightning_cooldown = lightning_max_cooldown;
-
+	audio_play_sound(snd_lightning, 1, false);
     var aim_x = 0;
     var aim_y = 0;
 
@@ -202,6 +204,7 @@ if (lightning_cooldown > 0) {
 if (global.can_iceBlast && keyboard_check_pressed(ord("4")) && ice_cooldown <= 0) {
     instance_create_layer(x, y, "Instances", obj_iceBlast);
     ice_cooldown = ice_max_cooldown;
+	audio_play_sound(snd_iceWall, 1, false);
 }
 
 if (ice_cooldown > 0) {
@@ -224,6 +227,7 @@ if (spawning_fibonacci) {
 
         // Spawn a ball at the player's position
         var ball = instance_create_layer(x, y, "Instances", obj_fibonacci);
+		audio_play_sound(snd_fibonacci_shoot, 1, false);
 
         // Set ball properties
         ball.index_in_ring = fibonacci_spawn_count; // How far it is from the center
@@ -247,6 +251,7 @@ if (fibonacci_cooldown > 0) {
 if (keyboard_check_pressed(88) && !instance_exists(obj_sword)) {
     // Create the sword instance in front of the player based on their facing direction
     var sword = instance_create_layer(x, y, "Instances", obj_sword);
+	audio_play_sound(snd_sword, 1, false);
     sword.direction_facing = facing; // Pass the facing direction
 }
 
